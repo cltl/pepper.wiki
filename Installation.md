@@ -141,4 +141,4 @@ If you manage to run this without any errors, dependencies are most likely insta
 
 4. Start any Application (from the test/app directory for example)
 
-Enjoy (& Check settings/IP's in ``pepper/config.py``)!
+Enjoy (& Check settings in ``pepper/config.py``)!
