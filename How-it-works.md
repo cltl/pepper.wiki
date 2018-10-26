@@ -1,87 +1,135 @@
-# Structure
+# Framework
 
-## 1. Apps & Events
-This package revolves around _Apps_, which program some robot behaviour.
-_Apps_ provide events for each sensory experience the robot 'perceives'. These events are (thus far):
+## Applications & Events
+This package revolves around _Applications_, which program some robot behaviour.
+_Applications_ provide _Event_ callbacks for each sensory experience the robot 'perceives'. These _Events_ include:
 - ``on_image`` for every frame captured by robot camera
 - ``on_object`` for each object detected in a camera frame
 - ``on_face`` for each face detected in a camera frame
-- ``on_face_known`` when detected face is 'known' to the robot
-- ``on_face_new`` when detected face is 'new' to the robot
-- ``on_audio`` for every frame of audio captured by robot microphone
-- ``on_utterance`` for every segmented piece of speech-audio
+- ``on_person`` when detected face is 'known' to the robot
+- ``on_new_person`` when detected face is 'new' to the robot
 - ``on_transcript`` for every utterance that can be resolved into text
 
-More events are sure to come in the future!
+## Components
+Not every Application needs all features that are available, or there could be multiple implementations of a particular feature: say Open Source Speech-to-Text, instead of Google's. For this reason, _Components_ are used. When you create an application, you can specify which features you need, and they will be provided to you. Available Components are:
+- `FaceDetection`: exposes the `on_face`, `on_person` & `on_new_person` events
+- `ObjectDetection`: exposes the `on_image` & `on_object` events
+- `SpeechRecognition`: exposes the `on_transcript` event
+- `Statistics`: shows live statistics in terminal
+- `VideoDisplay`: shows video feed + Object & Person overlay in browser
 
-## 2. Platforms & Devices
+## Backends & Devices
 
-In order to run _Apps_ made with this framework on multiple platforms, abstractions have been made for all host specific devices:
-- ``AbstractCamera``
-- ``AbstractMicrophone``
-- ``AbstractTextToSpeech``
+In order to run _Applications_ on multiple _Backends_, abstractions have been made for all _Backend_-specific _Devices_:
+ - ``AbstractCamera``
+ - ``AbstractMicrophone``
+ - ``AbstractTextToSpeech``
 
-Implementations have been made for Naoqi Platforms, using the Camera / Microphone / AnimatedSpeech from Pepper / Nao,
-and for Laptop / PC Platforms (tested on Windows and Mac), using the built in Webcam / Microphone / Google Text-to-Speech instead.
-It should be possible to extend this to other devices later on, as well.
-Being able to run applications on your host device gives the advantage that you can run and test the application without needing the robot.
+_Backend_ implementations have been made for:
+ 1. **Naoqi Backend**: using the Camera / Microphone / AnimatedSpeech from Pepper / Nao
+ 2. **Laptop / PC Backend**: using the built in Webcam / Microphone / Google Text-to-Speech.
 
-In order to create an application, one needs to create a class that inherits from the Application of the target platform.
-These can be easily switched around, as is demonstrated below:
+Being able to run applications on your local PC gives the advantage that you can test your application without needing a robot, speeding up development.
+
+### Adding new Backends
+Any Hardware than can provide a:
+ - Video Feed
+ - Audio Feed
+ - Speaker/Speech Output
+
+can be a potential _Backend_ for our Pepper Package! Please delve into the source code and implement ``AbstractCamera``, ``AbstractMicrophone`` & ``AbstractTextToSpeech`` for your favourite hardware. Also, please send us a pull request if you did so!
+
+## In Practice
+
+Writing an _Application_ is straightforward and requires just a few steps:
+
+1. Create an _Application_ that inherits from `pepper.framework.Application`
+2. Add required _Components_ by inheriting from them
+   - Order matters here, because of Component dependencies
+3. Run the _Application_ with a specific _Backend_
+
+see `pepper/test/app/verbose.py` for a minimalist working example.
 
 ```python
-from pepper.framework.naoqi import NaoqiApp
-from pepper.framework.system import SystemApp
+from pepper.framework import *
+from pepper import config
 
-APP = NaoqiApp or SystemApp
 
-class MyApp(APP):
-    def on_transcript(self, transcript, audio):
-        self.text_to_speech.say("Right you are!")
-        
+class MyApplication(Application, ObjectDetection, FaceDetection, SpeechRecognition):
+    def on_image(self, image):
+        pass
+
+    def on_object(self, image, objects):
+        pass
+
+    def on_face(self, faces):
+        pass
+
+    def on_person(self, persons):
+        pass
+
+    def on_new_person(self, persons):
+        pass
+
+    def on_transcript(self, hypotheses, audio):
+        pass
+
+
 if __name__ == '__main__':
-    MyApp().start()
+    MyApplication(config.get_backend()).run()
 ```
 
-## 3: Intentions
+
+## Intentions
 
 When Applications get bigger, the need for more structure arises. That is where _Intentions_ come in.
-Within each _App_, the user programs one or several _Intentions_ (The 'I' in [BDI](https://en.wikipedia.org/wiki/Belief–desire–intention_software_model)).
+Within each _Application_, the user programs one or several _Intentions_ (The 'I' in [BDI](https://en.wikipedia.org/wiki/Belief–desire–intention_software_model)).
 These intentions act as subgoals within each application. An example is demonstrated below.
 
 ```python
-from pepper.framework.system import SystemApp
-from pepper.framework import AbstractIntention
+from pepper.framework import *
+from pepper import config
 
-class IdleIntention(AbstractIntention):
-    def on_face_new(self, bounds, face):
-        self.app.intention = MeetNewPersonIntention()
-        
 
-class MeetNewPersonIntention(AbstractIntention):
-    def __init__(self):
-        super(MeetNewPersonIntention, self).__init__()
-        self.text_to_speech.say("What is your name?")
-        
-    def on_transcript(self, transcript, audio):
-        self.text_to_speech.say("Nice to meet you!")
-        self.app.intention = IdleIntention(self.app)
-        
+class MyApplication(Application, Statistics, FaceDetection, SpeechRecognition):
+    pass
+
+
+class IdleIntention(Intention, FaceDetection):
+    def on_face(self, faces):
+        TalkIntention(self.application)
+
+
+class TalkIntention(Intention, SpeechRecognition):
+    def __init__(self, application):
+        super(TalkIntention, self).__init__(application)
+        self.say("Hello, Human!")
+
+    def on_transcript(self, hypotheses, audio):
+        utterance = hypotheses[0].transcript
+
+        if utterance == "bye bye":
+            self.say("Goodbye, Human!")
+            IdleIntention(self.application)
+        else:
+            self.say("How interesting!")
+
+
 if __name__ == '__main__':
-    # Boot Application
-    app = SystemApp()  # Run on PC
 
-    # Boot Intention
-    intention = IdleIntention(app)
+    # Initialize Application
+    application = MyApplication(config.get_backend())
 
-    # Link (Default) Intention to App
-    app.intention = intention
+    # Run Intention
+    IdleIntention(application)
 
-    # Start App (a.k.a. Start Microphone and Camera)
-    app.start()
+    # Run Application
+    application.run()
+
 ```
 
-## 4: Structured data
+
+## Structured data
 In order to store knowledge in the brain, we need to parse unstructured natural language and transform it to triples.
 For this purpose, and following [GRaSP](https://github.com/cltl/GRaSP), we have designed a _json_ template that allows us to transmit this information between modules. 
 
