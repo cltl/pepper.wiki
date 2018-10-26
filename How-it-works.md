@@ -86,6 +86,8 @@ When Applications get bigger, the need for more structure arises. That is where 
 Within each _Application_, the user programs one or several _Intentions_ (The 'I' in [BDI](https://en.wikipedia.org/wiki/Belief–desire–intention_software_model)).
 These intentions act as subgoals within each application. An example is demonstrated below.
 
+See `pepper/test/app/intention.py` for a minimalist working example.
+
 ```python
 from pepper.framework import *
 from pepper import config
@@ -125,9 +127,7 @@ if __name__ == '__main__':
 
     # Run Application
     application.run()
-
 ```
-
 
 ## Structured data
 In order to store knowledge in the brain, we need to parse unstructured natural language and transform it to triples.
