@@ -1,0 +1,79 @@
+# Overview
+
+The CLTL/Pepper software is written in Python 2.7, using many components, as to not reinvent the wheel. This does however entail that a lot of dependencies have to be installed manually. We have tried our best to make an extensive and comprehensive installation guide. Yet, if you are stuck at some part of the installation, please don't hesitate to open an issue and we'll try to clarify it.
+
+Most of the dependencies used are Open Source. Alongside the Open Source dependencies, we do make use of a few commercial API's; these, however, are free to use or have free evaluation periods for Individual or Academic use.
+
+We've tested and are running the code on Windows 10 and OSX machines. It should, however also run on Linux-based distributions. 
+
+# Installation
+
+## 1. [Python 2.7](https://www.python.org) (Required) & [Naoqi Python SDK](http://doc.aldebaran.com/2-5/dev/python/install_guide.html) (Optional)
+This project builds onto the ``Naoqi Python SDK`` by SoftBank Robotics. This allows you to run our code on Pepper / Nao Robots. Support for the Naoqi backend is included in this repository, but it is not a requirement for other backends to run.
+
+Please refer to the [Naoqi Python SDK install guide](http://doc.aldebaran.com/2-5/dev/python/install_guide.html) for more information. The SDK, and by extension this very repository, is only available for 32-bit Python 2.7 on Windows and 64-bit Python 2.7 on Linux and OSX, so make sure you grab the right Python version if you intent to run code on Pepper / Nao Robots.
+
+ - Please make sure the ``PYTHONPATH`` environment variable reflects the location of the SDK and you're using Python 2.7
+ - Please make sure you install Python as a Framework on OSX
+
+## 2. [Google Cloud Services](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries)
+his projects makes use of Google Cloud services for Speech Recognition & Generation.
+This is a commercial service, although a free trail for a year is available.
+After following instructions to make a cloud project on their [website](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries),
+download your key as ``google_cloud_key.json`` and place it in the root of this repo, it is then added as environment variable at runtime.
+
+### [Google Cloud Speech-to-Text](https://cloud.google.com/speech-to-text/)
+The [Google Cloud Speech-to-Text API](https://cloud.google.com/speech-to-text/) is used as Speech Recognition solution for this project.
+Please refer to their website for licencing and installation instructions.
+It is of course possible to use a different Automatic Speech Recognition (ASR) solution, if you wish, but we found it difficult to find a good performing open source solution...
+Call ``pip install google-cloud-speech`` in order to install the required Python libraries.
+
+### [Google Cloud Text-To-Speech](https://cloud.google.com/text-to-speech/)
+The [Google Cloud Text-To-Speech API](https://cloud.google.com/text-to-speech/) is used a Text to Speech solution when running applications on your PC, instead of on the robot.
+Please, again, refer to their website for licencing and installation instructions.
+Call ``pip install google-cloud-TextToSpeech playsound`` in order to install the required Python libraries.
+
+- If your platform happens to be Mac, and the ``playsound`` installation complains about the ``cairo`` dependency, try running ``pip install -U PyObjC``.
+
+## 3. [OpenFace](http://cmusatyalab.github.io/openface/) & [Docker](https://www.docker.com/)
+Face recognition in this project is done using the open source OpenFace project ([Site](http://cmusatyalab.github.io/openface/), [Git](https://github.com/cmusatyalab/openface)),
+which is, to put it mildly, difficult to install; Probably even impossible on Windows.
+Luckily, the developers were so kind to provide a [Docker](https://www.docker.com/) image, which can be obtained using `docker pull bamos/openface`. Once Docker is installed and the `bamos/openface` dependency is pulled, this repo will automatically interface with it.
+If you're planning to run Docker on a Windows machine, make sure you have Windows Pro/Enterprise!
+
+## 4. [Object Recognition](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) & [Pepper Tensorflow](https://github.com/cltl/pepper_tensorflow)
+In order to use the [Inception](https://www.tensorflow.org/tutorials/images/image_recognition) and [COCO](cocodataset.org/) models natively within this project,
+you need to clone pepper's sister-project: [pepper_tensorflow](https://github.com/cltl/pepper_tensorflow), which includes the Tensorflow services within Python 3.6.
+These services need to run as a separate process either locally or remotely next to the main application. A Socket-interface is implemented bridging the Python 2 / 3 gap.
+Since Tensorflow requires Python 3, this is our way of using Tensorflow in an otherwise Python 2.7 repo.
+
+The main script to run here is `coco.py`, which finds objects in images and annotates them with bounding boxes. In fact, any model from the [Tensorflow Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) can be used here!
+
+## 5. [NLTK](https://www.nltk.org/) for Natural Language Understanding
+For analyzing utterances, this project relies on [NLTK](https://www.nltk.org/). Make sure to install this library via `pip install nltk` and download the `averaged_perceptron_tagger` and `wordnet` dependencies via `ntlk.download(<dependency>)` command inside Python.
+For Named Entity Recognition, you need to have [Java](https://www.oracle.com/technetwork/java/javase/downloads) installed on your machine. Please make sure it is callable from the command line.
+
+## 6. [GraphBD](http://graphdb.ontotext.com/) for Knowledge Representation
+In this project, knowledge is represented in the form of triples and stored in a triple store. To install the necessary Python dependencies, you need to run `pip install rdflib iribaker SPARQLWrapper`. 
+Additionally, you have to install [GraphDB](http://graphdb.ontotext.com/). Please follow the instructions to download, the free version will suffice. 
+
+GraphDB's UI can be accessed through `http://localhost:7200/`. From the UI, you will need to set up a new repository called `leolani`. Don't forget to connect to the repository when you start GraphDB.
+
+## 7. [Wolfram Alpha](https://www.wolframalpha.com)
+his project makes use of the [Wolfram Alpha Spoken Results API](https://products.wolframalpha.com/spoken-results-api/documentation/)
+A free (academic) licence is available that allows 2000 queries a month (which is plenty, in our experience).
+Please create a file ``tokens.json``, which the following information to the root of this project:
+
+```
+{
+  "wolfram": <YOUR KEY>
+}
+```
+
+This will enable Wolfram Alpha into your Robot applications.
+
+## 8. Other Python Dependencies
+The project requirements are listed in `requirements.txt` and can be installed via pip.
+
+On Windows, an OpenCV binary needs to be [downloaded](https://docs.opencv.org/3.0-beta/doc/py_tutorials/py_setup/py_table_of_contents_setup/py_table_of_contents_setup.html).
+pip `opencv-python` will be sufficient for OSX platforms.
