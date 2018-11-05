@@ -4,7 +4,7 @@ The CLTL/Pepper software is written in Python 2.7, using many components, as to 
 
 Most of the dependencies used are Open Source. Alongside the Open Source dependencies, we do make use of a few commercial API's; these, however, are free to use or have free evaluation periods for Individual or Academic use.
 
-We've tested and are running the code on Windows 10 and OSX machines. It should, however also run on Linux-based distributions. 
+We've tested and are running the code on Windows 10 Pro and MacOS machines. It should, however also run on Linux-based distributions. 
 
 # Installation
 
@@ -39,7 +39,7 @@ Call ``pip install google-cloud-TextToSpeech playsound`` in order to install the
 Face recognition in this project is done using the open source OpenFace project ([Site](http://cmusatyalab.github.io/openface/), [Git](https://github.com/cmusatyalab/openface)),
 which is, to put it mildly, difficult to install; Probably even impossible on Windows.
 Luckily, the developers were so kind to provide a [Docker](https://www.docker.com/) image, which can be obtained using `docker pull bamos/openface`. Once Docker is installed and the `bamos/openface` dependency is pulled, this repo will automatically interface with it.
-If you're planning to run Docker on a Windows machine, make sure you have Windows Pro/Enterprise!
+If you're planning to run Docker on a Windows machine, make sure you have Windows 10 64bit: Pro, Enterprise or Education, since Docker relies on Microsoft Hyper-V, which is only available on these versions of Windows. A possible workaround could involve [Docker Toolbox](https://docs.docker.com/toolbox/toolbox_install_windows/), which does work on lower Windows versions and is able to run containers. As of now, we did not test this.
 
 ## 4. [Object Recognition](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) & [Pepper Tensorflow](https://github.com/cltl/pepper_tensorflow)
 In order to use the [Inception](https://www.tensorflow.org/tutorials/images/image_recognition) and [COCO](cocodataset.org/) models natively within this project,
