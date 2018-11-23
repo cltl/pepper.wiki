@@ -12,5 +12,6 @@ This is the main repository for Pepper/Nao Applications created as part of the C
  - Realtime visualisation in web browser (WIP)
 
 Navigation:
-- Have a look at [How it works](https://github.com/cltl/pepper/wiki/How-it-works).
 - Check how to [Install the package](https://github.com/cltl/pepper/wiki/Installation)
+- Have a look at [How it works](https://github.com/cltl/pepper/wiki/How-it-works).
+- Browse the [API Reference Documentation](https://cltl.github.io/pepper/)
