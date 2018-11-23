@@ -11,12 +11,13 @@ _Applications_ provide _Event_ callbacks for each sensory experience the robot '
 - ``on_transcript`` for every utterance that can be resolved into text
 
 ## Components
-Not every Application needs all features that are available, or there could be multiple implementations of a particular feature: say Open Source Speech-to-Text, instead of Google's. For this reason, _Components_ are used. When you create an application, you can specify which features you need, and they will be provided to you. Available Components are:
+Not every Application needs all features that are available, or there could be multiple implementations of a particular feature: say open source Speech-to-Text, instead of Google. For this reason, _Components_ are used. When you create an application, you can specify which features you need, and they will be provided to you. Available Components are:
 - `FaceDetection`: exposes the `on_face`, `on_person` & `on_new_person` events
 - `ObjectDetection`: exposes the `on_image` & `on_object` events
 - `SpeechRecognition`: exposes the `on_transcript` event
 - `Statistics`: shows live statistics in terminal
 - `VideoDisplay`: shows video feed + Object & Person overlay in browser
+- etc..
 
 ## Backends & Devices
 
@@ -55,7 +56,7 @@ from pepper.framework import *
 from pepper import config
 
 
-class MyApplication(Application, ObjectDetection, FaceDetection, SpeechRecognition):
+class MyApplication(Application, ObjectDetectionComponent, FaceDetectionComponent, SpeechRecognitionComponent):
     def on_image(self, image):
         pass
 
@@ -93,16 +94,16 @@ from pepper.framework import *
 from pepper import config
 
 
-class MyApplication(Application, Statistics, FaceDetection, SpeechRecognition):
+class MyApplication(Application, StatisticsComponent, FaceDetectionComponent, SpeechRecognitionComponent):
     pass
 
 
-class IdleIntention(Intention, FaceDetection):
+class IdleIntention(Intention, MyApplication):
     def on_face(self, faces):
         TalkIntention(self.application)
 
 
-class TalkIntention(Intention, SpeechRecognition):
+class TalkIntention(Intention, MyApplication):
     def __init__(self, application):
         super(TalkIntention, self).__init__(application)
         self.say("Hello, Human!")
