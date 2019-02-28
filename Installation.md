@@ -47,11 +47,13 @@ you need to clone pepper's sister-project: [pepper_tensorflow](https://github.co
 These services need to run as a separate process either locally or remotely next to the main application. A Socket-interface is implemented bridging the Python 2 / 3 gap.
 Since Tensorflow requires Python 3, this is our way of using Tensorflow in an otherwise Python 2.7 repo.
 
-The main script to run here is `object_recognition.py`, which finds objects in images and annotates them with bounding boxes. In fact, any model from the [Tensorflow Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) can be used here!
+We recommend creating two virtual environments, one Python 2.7 environment for the main repo (pepper) and an Python 3.6 environment for the Tensorflow repo (pepper_tensorflow)
+
+The main script to run here is `object_recognition.py`, which finds objects in images and annotates them with bounding boxes. In fact, any model from the [Tensorflow Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) can be used here! `object_recognition.py` gives hints on how to do this. To include other object detection models, you'll have to download the data from the Model Zoo yourself first!
 
 ## 5. [NLTK](https://www.nltk.org/) for Natural Language Understanding
-For analyzing utterances, this project relies on [NLTK](https://www.nltk.org/). Make sure to install this library via `pip install nltk` and download the `averaged_perceptron_tagger` and `wordnet` dependencies via `ntlk.download(<dependency>)` command inside Python.
-For Named Entity Recognition, you need to have [Java](https://www.oracle.com/technetwork/java/javase/downloads) installed on your machine. Please make sure it is callable from the command line.
+For analyzing utterances, this project relies on [NLTK](https://www.nltk.org/). Its data dependencies are automatically installed once you launch the program for the first time.
+For Named Entity Recognition, you will need to have [Java](https://www.oracle.com/technetwork/java/javase/downloads) installed on your machine. Please make sure it is callable from the command line (and fix your environment variables if not).
 
 ## 6. [GraphBD](http://graphdb.ontotext.com/) for Knowledge Representation
 In this project, knowledge is represented in the form of triples and stored in a triple store. To install the necessary Python dependencies, you need to run `pip install rdflib iribaker SPARQLWrapper`. 
@@ -60,9 +62,9 @@ Additionally, you have to install [GraphDB](http://graphdb.ontotext.com/). Pleas
 GraphDB's UI can be accessed through `http://localhost:7200/`. From the UI, you will need to set up a new repository called `leolani`. Don't forget to connect to the repository when you start GraphDB.
 
 ## 7. [Wolfram Alpha](https://www.wolframalpha.com)
-his project makes use of the [Wolfram Alpha Spoken Results API](https://products.wolframalpha.com/spoken-results-api/documentation/)
+This project makes use of the [Wolfram Alpha Spoken Results API](https://products.wolframalpha.com/spoken-results-api/documentation/)
 A free (academic) licence is available that allows 2000 queries a month (which is plenty, in our experience).
-Please create a file ``tokens.json``, with the following information to the root of this project:
+Please create and account and place a file ``tokens.json``, with the following information to the root of this project (right next to the google_cloud_key.json):
 
 ```
 {
@@ -73,10 +75,10 @@ Please create a file ``tokens.json``, with the following information to the root
 This will enable Wolfram Alpha into your Robot applications.
 
 ## 8. Other Python Dependencies
-The project requirements are listed in `requirements.txt` and can be installed via pip.
+The project requirements are listed in `requirements.txt` and can be easily installed via pip.
 
 On Windows, an OpenCV binary needs to be [downloaded](https://docs.opencv.org/3.0-beta/doc/py_tutorials/py_setup/py_table_of_contents_setup/py_table_of_contents_setup.html).
-pip `opencv-python` will be sufficient for OSX platforms.
+`pip opencv-python` will be sufficient for OSX platforms.
 
 
 # Setup
@@ -90,15 +92,15 @@ To run an application, you'll have to run a few services and take a few consider
 Please Run Docker (and make sure you've pulled ``bamos/openface``, see _Installation_ for details).
 The docker image will be started automatically and keep active, when running an application for the first time.
 When you're done running applications and you don't need the OpenFace service anymore,
-please start up a terminal and run ``docker stop openface``.
+please open a terminal and run ``docker stop openface``.
 This can also help when experiencing issues with Docker, which sometimes occurs when it starts automatically with the OS.
-In that the classic _reboot-and-try-again_ scheme works wonders.
+In that case, the classic _reboot-x-and-try-again_ scheme, where x is Docker, works wonders.
 
 ### 2: COCO Client
 
-In order to do object detection, we make use of a COCO model within Tensorflow.
+In order to perform object detection, we make use of a COCO model within Tensorflow.
 A COCO service has been implemented in and can be run from the [pepper_tensorflow](https://github.com/cltl/pepper_tensorflow) project.
-Simply run ```pepper_tensorflow/coco.py``` (using Python 3) and the service will boot.
+Simply run ```pepper_tensorflow/object_recognition.py``` (using Python 3) and the service will boot.
 
 ### 3: Face Data
 
@@ -137,8 +139,8 @@ If you manage to run this without any errors, dependencies are most likely insta
 
 2. Start Docker
 
-3. Start COCO (pepper_tensorflow -> coco.py)
+3. Start COCO (pepper_tensorflow -> object_recognition.py)
 
-4. Start any Application (from the test/app directory for example)
+4. Start any Application (from the apps/examples directory for example)
 
 Enjoy (& Check settings in ``pepper/config.py``)!
