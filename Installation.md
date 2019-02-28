@@ -62,7 +62,7 @@ GraphDB's UI can be accessed through `http://localhost:7200/`. From the UI, you 
 ## 7. [Wolfram Alpha](https://www.wolframalpha.com)
 his project makes use of the [Wolfram Alpha Spoken Results API](https://products.wolframalpha.com/spoken-results-api/documentation/)
 A free (academic) licence is available that allows 2000 queries a month (which is plenty, in our experience).
-Please create a file ``tokens.json``, which the following information to the root of this project:
+Please create a file ``tokens.json``, with the following information to the root of this project:
 
 ```
 {
