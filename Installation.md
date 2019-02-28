@@ -2,25 +2,25 @@
 
 The CLTL/Pepper software is written in Python 2.7, using many components, as to not reinvent the wheel. This does however entail that a lot of dependencies have to be installed manually. We have tried our best to make an extensive and comprehensive installation guide. Yet, if you are stuck at some part of the installation, please don't hesitate to open an issue and we'll try to clarify it.
 
-Most of the dependencies used are Open Source. Alongside the Open Source dependencies, we do make use of a few commercial API's; these, however, are free to use or have free evaluation periods for Individual or Academic use.
+Most of the dependencies used are Open Source. Alongside the Open Source dependencies, we do make use of a few commercial API's; these, however, are free to use or have free evaluation periods for individual or academic use.
 
-We've tested and are running the code on Windows 10 Pro and MacOS machines. It should, however also run on Linux-based distributions. 
+We've tested and are running the code on Windows 10 Pro (Windows with Hyper-V) and MacOS machines. It should, however also run on Linux-based distributions.
 
 # Installation
 
 ## 1. [Python 2.7](https://www.python.org) (Required) & [Naoqi Python SDK](http://doc.aldebaran.com/2-5/dev/python/install_guide.html) (Optional)
-This project builds onto the ``Naoqi Python SDK`` by SoftBank Robotics. This allows you to run our code on Pepper / Nao Robots. Support for the Naoqi backend is included in this repository, but it is not a requirement for other backends to run.
+This project builds onto the ``Naoqi Python SDK`` by SoftBank Robotics. This allows you to run our code on Pepper / Nao Robots. Support for the Naoqi backend is included in this repository. However Naoqi is not a requirement for other backends (for instance your own pc).
 
-Please refer to the [Naoqi Python SDK install guide](http://doc.aldebaran.com/2-5/dev/python/install_guide.html) for more information. The SDK, and by extension this very repository, is only available for 32-bit Python 2.7 on Windows and 64-bit Python 2.7 on Linux and OSX, so make sure you grab the right Python version if you intent to run code on Pepper / Nao Robots.
+Please refer to the [Naoqi Python SDK install guide](http://doc.aldebaran.com/2-5/dev/python/install_guide.html) for more information. The SDK, and by extension this repository, is only available for 32-bit Python 2.7 on Windows and 64-bit Python 2.7 on Linux and OSX, so make sure you grab the right Python version if you intent to run code on Pepper / Nao Robots.
 
  - Please make sure the ``PYTHONPATH`` environment variable reflects the location of the SDK and you're using Python 2.7
- - Please make sure you install Python as a Framework on OSX
+ - Please make sure you install Python as a Framework on OSX or else pynaoqi will complain.
 
 ## 2. [Google Cloud Services](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries)
 his projects makes use of Google Cloud services for Speech Recognition & Generation.
-This is a commercial service, although a free trail for a year is available.
+This is a commercial service, although a trail for a free year is available.
 After following instructions to make a cloud project on their [website](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries),
-download your key as ``google_cloud_key.json`` and place it in the root of this repo, it is then added as environment variable at runtime.
+download your key as ``google_cloud_key.json`` and place it in the root of this repo, it is then automatically added as environment variable at runtime.
 
 ### [Google Cloud Speech-to-Text](https://cloud.google.com/speech-to-text/)
 The [Google Cloud Speech-to-Text API](https://cloud.google.com/speech-to-text/) is used as Speech Recognition solution for this project.
@@ -47,7 +47,7 @@ you need to clone pepper's sister-project: [pepper_tensorflow](https://github.co
 These services need to run as a separate process either locally or remotely next to the main application. A Socket-interface is implemented bridging the Python 2 / 3 gap.
 Since Tensorflow requires Python 3, this is our way of using Tensorflow in an otherwise Python 2.7 repo.
 
-The main script to run here is `coco.py`, which finds objects in images and annotates them with bounding boxes. In fact, any model from the [Tensorflow Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) can be used here!
+The main script to run here is `object_recognition.py`, which finds objects in images and annotates them with bounding boxes. In fact, any model from the [Tensorflow Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md) can be used here!
 
 ## 5. [NLTK](https://www.nltk.org/) for Natural Language Understanding
 For analyzing utterances, this project relies on [NLTK](https://www.nltk.org/). Make sure to install this library via `pip install nltk` and download the `averaged_perceptron_tagger` and `wordnet` dependencies via `ntlk.download(<dependency>)` command inside Python.
