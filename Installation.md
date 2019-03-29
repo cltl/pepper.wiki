@@ -33,7 +33,8 @@ The [Google Cloud Text-To-Speech API](https://cloud.google.com/text-to-speech/) 
 Please, again, refer to their website for licencing and installation instructions.
 Call ``pip install google-cloud-TextToSpeech playsound`` in order to install the required Python libraries.
 
-- If your platform happens to be Mac, and the ``playsound`` installation complains about the ``cairo`` dependency, try running ``pip install -U PyObjC``.
+- If your platform happens to be Mac, and the ``playsound`` installation complains about the ``cairo`` dependency, try running ``pip install -U PyObjC``. 
+- If your platform happens to be Mac, and the ``playsound`` installation complains about the ``'portaudio.h' file not found``, try running ``brew install portaudio `` before trying ``pip install pyaudio``. 
 
 ## 3. [OpenFace](http://cmusatyalab.github.io/openface/) & [Docker](https://www.docker.com/)
 Face recognition in this project is done using the open source OpenFace project ([Site](http://cmusatyalab.github.io/openface/), [Git](https://github.com/cmusatyalab/openface)),
