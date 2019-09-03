@@ -10,7 +10,7 @@ _Applications_ provide _Event_ callbacks for each sensory experience the robot '
 - ``on_new_person`` when detected face is 'new' to the robot
 - ``on_transcript`` for every utterance that can be resolved into text
 
-## Components
+## [Components](https://cltl.github.io/pepper/build/html/pepper.framework.component.html)
 Not every Application needs all features that are available, or there could be multiple implementations of a particular feature: say open source Speech-to-Text, instead of Google. For this reason, _Components_ are used. When you create an application, you can specify which features you need, and they will be provided to you. Available Components are:
 - `FaceDetection`: exposes the `on_face`, `on_person` & `on_new_person` events
 - `ObjectDetection`: exposes the `on_image` & `on_object` events
@@ -19,7 +19,7 @@ Not every Application needs all features that are available, or there could be m
 - `VideoDisplay`: shows video feed + Object & Person overlay in browser
 - etc..
 
-## Backends & Devices
+## [Backends & Devices](https://cltl.github.io/pepper/build/html/pepper.framework.backend.html)
 
 In order to run _Applications_ on multiple _Backends_, abstractions have been made for all _Backend_-specific _Devices_:
  - ``AbstractCamera``
