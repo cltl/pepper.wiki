@@ -1,6 +1,6 @@
 # VU Amsterdam - CLTL - Pepper / Nao Framework
 
-![Pepper Robot](https://github.com/cltl/pepper/blob/master/images/pepper.png)
+![Pepper Robot](https://github.com/cltl/pepper/blob/develop/docs/images/pepper.png)
 
 This is the main repository for Pepper/Nao Applications created as part of the Computational Lexicology & Terminology Lab (CLTL) at the Vrije Universiteit (VU), Amsterdam.
 
