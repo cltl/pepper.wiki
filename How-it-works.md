@@ -130,53 +130,7 @@ if __name__ == '__main__':
     application.run()
 ```
 
-## Structured data
-In order to store knowledge in the brain, we need to parse unstructured natural language and transform it to triples.
-For this purpose, and following [GRaSP](https://github.com/cltl/GRaSP), we have designed a _json_ template that allows us to transmit this information between modules. 
-
-
-```json
-{
-  "subject": {
-    "id": "str: URI for this instance",
-    "label": "str: label to refer to this instance (lower case)",
-    "type": "str: one of leolani's 35 classes, or similar", 
-    "confidence": "float: value between 0-1",
-    "position": "str: beginPosition-endPosition"
-  },
-  "predicate": {
-    "type": "str: one of leolani's 21 predicates, or similar", 
-    "confidence": "float: value between 0-1",
-    "position": "str: beginPosition-endPosition"
-  },
-  "object": {
-    "id": "str: URI for this instance",
-    "label": "str: label to refer to this instance (lower case)",
-    "type": "str: one of leolani's 35 classes, or similar", 
-    "confidence": "float: value between 0-1",
-    "position": "str: beginPosition-endPosition"
-  },
-  "output_meta": {
-    "type": "categorical: [subject, predicate, object]",
-    "format": "categorical: [list, bool]"
-  },
-  "input_meta": {
-    "raw": "str: original input parsed/sensed (transcript or image)",
-    "type": "categorical: [statement, question, experience]",
-    "author": "str: label of person producing the input",
-    "chat": "str: chat ID",
-    "turn": "str: turn ID",
-    "date": "datestamp: date when input was produced",
-    "attributions": {
-      "certainty": "categorical: [certain, possible, probable, underspecified]",
-      "sentiment": "categorical: [negative, positive]",
-      "emotion": "categorical: [anger, disgust, fear, happiness, sadness, surprise]"
-    }
-  }
-}
-```
-
-## Considerations
+## Considerations for structured data
 * Entity/Predicate types (subject and objects): In general, recognized/parsed ``types`` are the ones present in the ontology. However, it is also possible to have unknown types, in which case these types will be created in the ontology.
 * Case folding: All fields (type, label, author, and attribution) should be lowercase, except for ``raw``. [Snake case](https://en.wikipedia.org/wiki/Snake_case) (replacing spaces with underscores) should be also followed when needed.
 * Positions: It is necessary to keep track of where in the raw input was the subject/predicate/object mentioned. As such, for an utterance as 'Piek likes pizza' should return ``positions`` like '0-3', '5-9' and '11-15' respectively.
