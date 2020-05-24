@@ -16,6 +16,26 @@ Please refer to the [Naoqi Python SDK install guide](http://doc.aldebaran.com/2-
  - Please make sure the ``PYTHONPATH`` environment variable reflects the location of the SDK and you're using Python 2.7
  - Please make sure you install Python as a Framework on OSX or else pynaoqi will complain.
 
+### Virtual environments
+In general, it is good practice to separate projects via virtual environments. Naoqi is a particularly annoying package that does not play along many set ups. specifically, it needs this version of [Python 2.7.10](https://www.python.org/downloads/release/python-2710/) So far, this has been tried:
+- Unsuccessful
+  - Anaconda: Anaconda does not support Python 2.7.10 anymore (you can read about this [here](https://stackoverflow.com/questions/57449169/how-to-install-deprecated-unsupported-python-3-4-on-conda-environment/57511888#57511888)). You can get previous unsupported packages either via [conda-forge](https://conda-forge.org/#about) or [restoring the free channel](https://www.anaconda.com/blog/why-we-removed-the-free-channel-in-conda-4-7), which is not recommended. Both approaches were tried and did not manage to run the Naoqi SDK.
+- Successful
+  - Pip and virtualenv: Download Python manually via the link. Download NaoqiSDK and put it in the project folder. The following commands 
+
+```
+pip install virtualenv
+cd {PATH_TO_YOUR_PROJECT}/pepper
+virtualenv -p /Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 venv
+source venv/bin/activate
+export DYLD_LIBRARY_PATH=${DYLD_LIBRARY_PATH}:{PATH_TO_YOUR_PROJECT}/pynaoqi-python2.7-2.5.5.5-mac64/lib
+export PYTHONPATH=${PYTHONPATH}:{PATH_TO_YOUR_PROJECT}/pynaoqi-python2.7-2.5.5.5-mac64/lib/python2.7/site-packages
+python
+import naoqi
+```
+
+A series of errors will appear. You will need to accept to Opening the file, and then accept again in the Mac, Security settings. 
+
 ## 2. [Google Cloud Services](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries)
 his projects makes use of Google Cloud services for Speech Recognition & Generation.
 This is a commercial service, although a trail for a free year is available.
