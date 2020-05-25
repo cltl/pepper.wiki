@@ -37,7 +37,22 @@ python
 import naoqi
 ```
 
-A series of errors will appear. You will need to accept to opening the file in the Mac, Security settings, like [this](https://github.com/hashicorp/terraform/issues/23033#issuecomment-542302933). This cycle must be done 11 times, for 11 different files like ``libalvalue.dylib``, ``libalerror.dylib``, etc. Please continue doing this until you can run ``import naoqi`` without errors.
+A series of errors may appear, like this
+```
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/python2.7/site-packages/naoqi.py", line 64, in <module>
+    import inaoqi
+  File "/Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/python2.7/site-packages/inaoqi.py", line 28, in <module>
+    _inaoqi = swig_import_helper()
+  File "/Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/python2.7/site-packages/inaoqi.py", line 24, in swig_import_helper
+    _mod = imp.load_module('_inaoqi', fp, pathname, description)
+ImportError: dlopen(/Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/python2.7/site-packages/_inaoqi.so, 2): Library not loaded: @loader_path/libalerror.dylib
+  Referenced from: /Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/python2.7/site-packages/_inaoqi.so
+  Reason: no suitable image found.  Did find:
+	/Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/libalerror.dylib: code signature in (/Users/selbaez/Documents/leolani/pynaoqi-python2.7-2.5.5.5-mac64/lib/libalerror.dylib) not valid for use in process using Library Validation: library load disallowed by system policy
+ ``` 
+You will need to accept to opening the file in the Mac, Security settings, like [this](https://github.com/hashicorp/terraform/issues/23033#issuecomment-542302933). This cycle must be done 11 times, for 11 different files like ``libalvalue.dylib``, ``libalerror.dylib``, etc. Please continue doing this until you can run ``import naoqi`` without errors.
 
 ## 2. [Google Cloud Services](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries)
 his projects makes use of Google Cloud services for Speech Recognition & Generation.
