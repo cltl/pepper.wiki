@@ -13,5 +13,6 @@ This is the main repository for Pepper/Nao Applications created as part of the C
 
 Navigation:
 - Check how to [Install the package](https://github.com/cltl/pepper/wiki/Installation)
+  - Check how to [Set up](https://github.com/cltl/pepper/wiki/Set-up)
 - Have a look at [How it works](https://github.com/cltl/pepper/wiki/How-it-works).
 - Browse the [API Reference Documentation](https://cltl.github.io/pepper/)
