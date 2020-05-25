@@ -14,14 +14,17 @@ This project builds onto the ``Naoqi Python SDK`` by SoftBank Robotics. This all
 Please refer to the [Naoqi Python SDK install guide](http://doc.aldebaran.com/2-5/dev/python/install_guide.html) for more information. The SDK, and by extension this repository, is only available for 32-bit Python 2.7 on Windows and 64-bit Python 2.7 on Linux and OSX, so make sure you grab the right Python version if you intent to run code on Pepper / Nao Robots.
 
  - Please make sure the ``PYTHONPATH`` environment variable reflects the location of the SDK and you're using Python 2.7
- - Please make sure you install Python as a Framework on OSX or else pynaoqi will complain.
+ - Please make sure you install Python as a Framework on OSX or else pynaoqi will complain. See next section for more details.
 
 ### Virtual environments
-In general, it is good practice to separate projects via virtual environments. Naoqi is a particularly annoying package that does not play along many set ups. specifically, it needs this version of [Python 2.7.10](https://www.python.org/downloads/release/python-2710/) So far, this has been tried:
+In general, it is good practice to separate projects via virtual environments. Naoqi is a [particularly annoying package](https://stackoverflow.com/questions/39974637/python-for-naoqi-dynamic-module-not-initialized-properly/60431064#60431064) that does not play along many set ups. specifically, it needs this version of [Python 2.7.10](https://www.python.org/downloads/release/python-2710/) So far, this has been tried:
 - Unsuccessful
   - Anaconda: Anaconda does not support Python 2.7.10 anymore (you can read about this [here](https://stackoverflow.com/questions/57449169/how-to-install-deprecated-unsupported-python-3-4-on-conda-environment/57511888#57511888)). You can get previous unsupported packages either via [conda-forge](https://conda-forge.org/#about) or [restoring the free channel](https://www.anaconda.com/blog/why-we-removed-the-free-channel-in-conda-4-7), which is not recommended. Both approaches were tried and did not manage to run the Naoqi SDK.
 - Successful
-  - Pip and virtualenv: Download Python manually via the link. Download NaoqiSDK and put it in the project folder. The following commands 
+  - Pip and virtualenv: 
+    - Download Python manually via the [link](https://www.python.org/downloads/release/python-2710/). To fully understand how this interacts with your existing Python environment please read [this](https://docs.python.org/3/using/mac.html). This will download two things: a) A Python folder in your applications folder, and b) A framework which includes the Python executable. It is important here to check that the path looks something like this ``/Library/Frameworks/Python.framework``.
+    - Download NaoqiSDK and put it in the project folder. 
+    - Run the following commands 
 
 ```
 pip install virtualenv
@@ -34,7 +37,7 @@ python
 import naoqi
 ```
 
-A series of errors will appear. You will need to accept to Opening the file, and then accept again in the Mac, Security settings. 
+A series of errors will appear. You will need to accept to opening the file in the Mac, Security settings, like [this](https://github.com/hashicorp/terraform/issues/23033#issuecomment-542302933). This cycle must be done 11 times, for 11 different files like ``libalvalue.dylib``, ``libalerror.dylib``, etc. Please continue doing this until you can run ``import naoqi`` without errors.
 
 ## 2. [Google Cloud Services](https://cloud.google.com/speech-to-text/docs/quickstart-client-libraries)
 his projects makes use of Google Cloud services for Speech Recognition & Generation.
